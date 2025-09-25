@@ -15,14 +15,17 @@ def simular_maquina_galton(num_canicas=3000, num_niveles=12):
     posiciones_finales = []
     
     for canica in range(num_canicas):
-        posicion = 0
+        posicion = 0.0
         
         for nivel in range(num_niveles):
             movimiento = random.choice([-0.5, 0.5])
             posicion += movimiento
         
-        posicion_final = int(round(posicion + num_niveles/2))
-        posiciones_finales.append(posicion_final)
+        posicion_normalizada = (posicion + num_niveles/2)
+        indice_contenedor = int(posicion_normalizada)
+        
+        indice_contenedor = max(0, min(indice_contenedor, num_niveles))
+        posiciones_finales.append(indice_contenedor)
     
     return posiciones_finales
 
@@ -39,7 +42,7 @@ def graficar_histograma(posiciones, num_niveles=12):
     num_contenedores = num_niveles + 1
     
     plt.hist(posiciones, bins=num_contenedores, color='skyblue', 
-             edgecolor='black', alpha=0.7)
+             edgecolor='black', alpha=0.7, range=(-0.5, num_niveles + 0.5))
     
     plt.title('Distribución de Canicas en la Máquina de Galton', 
               fontsize=14, fontweight='bold')
@@ -72,7 +75,7 @@ def main():
     
     for i in range(NUM_NIVELES + 1):
         count = resultados.count(i)
-        print(f"Contenedor {i}: {count} canicas ({count/len(resultados)*100:.1f}%)")
+        print(f"Contenedor {i+1}: {count} canicas ({count/len(resultados)*100:.1f}%)")
     
     print("\nGenerando histograma...")
     graficar_histograma(resultados, NUM_NIVELES)
